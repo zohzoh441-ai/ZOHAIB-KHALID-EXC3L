@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOHAIB-EXCEL | MS Excel Formulas Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a7a4a;
+    --green-light: #22a35f;
+    --green-dark: #0f4d2e;
+    --gold: #f0a500;
+    --gold-light: #ffd166;
+    --dark: #0a1628;
+    --dark2: #112240;
+    --dark3: #1a3a5c;
+    --white: #ffffff;
+    --gray: #8892a4;
+    --card-bg: #0d1f3c;
+    --code-bg: #071526;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(240,165,0,0.2);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-size: 1.4rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--green-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-search {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 0.4rem 1rem;
+  }
+  .nav-search input {
+    background: none; border: none; outline: none;
+    color: white; font-size: 0.85rem; width: 180px;
+    font-family: 'Poppins', sans-serif;
+  }
+  .nav-search input::placeholder { color: var(--gray); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #071526 0%, #0a1f3a 40%, #0f2d1a 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 40%, rgba(26,122,74,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 60%, rgba(240,165,0,0.1) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-content { position: relative; max-width: 900px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(240,165,0,0.1); border: 1px solid rgba(240,165,0,0.3);
+    color: var(--gold); padding: 0.4rem 1.2rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--gold), #ff9d00);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.4rem; color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem; direction: rtl;
+  }
+  .hero-desc { color: var(--gray); font-size: 1.05rem; max-width: 600px; margin: 0 auto 2.5rem; }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #e09200);
+    color: var(--dark); padding: 0.85rem 2.2rem; border-radius: 8px;
+    font-weight: 700; text-decoration: none; font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(240,165,0,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(240,165,0,0.45); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+    color: white; padding: 0.85rem 2.2rem; border-radius: 8px;
+    font-weight: 600; text-decoration: none; font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+  /* Excel animation */
+  .excel-anim {
+    position: absolute; right: 5%; bottom: 10%; opacity: 0.06;
+    font-size: 12rem; font-weight: 900; color: var(--green-light);
+    user-select: none;
+  }
+
+  /* ===== CATEGORY TABS ===== */
+  .categories {
+    background: var(--dark2); padding: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: sticky; top: 64px; z-index: 900;
+  }
+  .cat-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
+  }
+  .cat-btn {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    color: var(--gray); padding: 0.5rem 1.2rem; border-radius: 20px;
+    cursor: pointer; font-size: 0.82rem; font-weight: 500;
+    transition: all 0.2s; font-family: 'Poppins', sans-serif;
+  }
+  .cat-btn:hover, .cat-btn.active {
+    background: rgba(240,165,0,0.12); border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  main { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  /* ===== SECTION ===== */
+  .formula-section { margin-bottom: 4rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .section-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .icon-math { background: rgba(26,122,74,0.2); border: 1px solid rgba(26,122,74,0.4); }
+  .icon-text { background: rgba(240,165,0,0.2); border: 1px solid rgba(240,165,0,0.4); }
+  .icon-lookup { background: rgba(88,166,255,0.2); border: 1px solid rgba(88,166,255,0.4); }
+  .icon-logic { background: rgba(210,73,255,0.2); border: 1px solid rgba(210,73,255,0.4); }
+  .icon-date { background: rgba(255,100,130,0.2); border: 1px solid rgba(255,100,130,0.4); }
+  .icon-stat { background: rgba(255,165,0,0.2); border: 1px solid rgba(255,165,0,0.4); }
+  .icon-fin { background: rgba(0,220,180,0.2); border: 1px solid rgba(0,220,180,0.4); }
+  .icon-info { background: rgba(140,200,255,0.2); border: 1px solid rgba(140,200,255,0.4); }
+  .icon-array { background: rgba(255,120,60,0.2); border: 1px solid rgba(255,120,60,0.4); }
+
+  .section-title-wrap h2 { font-size: 1.5rem; font-weight: 700; }
+  .section-title-wrap .urdu-sub {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    color: var(--gray); font-size: 0.9rem; direction: rtl;
+  }
+
+  /* ===== FORMULA CARDS ===== */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+  .formula-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 1.4rem;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .formula-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(240,165,0,0.3);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  .card-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 0.75rem;
+  }
+  .formula-name {
+    font-size: 1.1rem; font-weight: 700; color: var(--gold);
+    font-family: 'Courier New', monospace; letter-spacing: 0.5px;
+  }
+  .formula-tag {
+    font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 10px;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .tag-math { background: rgba(26,122,74,0.2); color: #5fd99b; }
+  .tag-text { background: rgba(240,165,0,0.15); color: var(--gold); }
+  .tag-lookup { background: rgba(88,166,255,0.15); color: #58a6ff; }
+  .tag-logic { background: rgba(210,73,255,0.15); color: #d249ff; }
+  .tag-date { background: rgba(255,100,130,0.15); color: #ff6482; }
+  .tag-stat { background: rgba(255,165,0,0.15); color: #ffbb33; }
+  .tag-fin { background: rgba(0,220,180,0.15); color: #00dcb4; }
+  .tag-info { background: rgba(140,200,255,0.15); color: #8cc8ff; }
+  .tag-array { background: rgba(255,120,60,0.15); color: #ff783c; }
+
+  .formula-desc-en {
+    font-size: 0.87rem; color: rgba(255,255,255,0.75); margin-bottom: 0.4rem;
+    line-height: 1.5;
+  }
+  .formula-desc-ur {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 0.85rem; color: var(--gray); direction: rtl;
+    margin-bottom: 1rem; line-height: 1.8;
+  }
+  .formula-syntax {
+    background: var(--code-bg); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 0.6rem 0.9rem; margin-bottom: 0.75rem;
+    font-family: 'Courier New', monospace; font-size: 0.82rem;
+    color: #a8d8a8; overflow-x: auto; white-space: nowrap;
+  }
+  .example-label {
+    font-size: 0.72rem; color: var(--gray); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 0.4rem; font-weight: 600;
+  }
+  .formula-example {
+    background: rgba(26,122,74,0.08); border: 1px solid rgba(26,122,74,0.2);
+    border-radius: 8px; padding: 0.65rem 0.9rem;
+  }
+  .example-formula {
+    font-family: 'Courier New', monospace; font-size: 0.82rem;
+    color: #7dd3a8; margin-bottom: 0.3rem;
+  }
+  .example-result {
+    font-size: 0.78rem; color: rgba(255,255,255,0.5);
+    font-family: 'Courier New', monospace;
+  }
+  .example-result span { color: #5fd99b; font-weight: 600; }
+
+  /* ===== TIPS BOX ===== */
+  .tip-box {
+    background: rgba(240,165,0,0.05); border: 1px solid rgba(240,165,0,0.2);
+    border-left: 3px solid var(--gold); border-radius: 8px;
+    padding: 1rem 1.25rem; margin-top: 0.75rem;
+    font-size: 0.82rem; color: rgba(255,255,255,0.65);
+  }
+  .tip-box strong { color: var(--gold); }
+
+  /* ===== SEARCH RESULTS ===== */
+  .no-result {
+    text-align: center; padding: 4rem 2rem; color: var(--gray);
+    display: none;
+  }
+  .no-result h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: rgba(255,255,255,0.4); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: linear-gradient(135deg, #050e1a 0%, #071a0e 100%);
+    border-top: 1px solid rgba(240,165,0,0.15);
+    padding: 4rem 2rem 2rem; text-align: center;
+  }
+  .footer-logo {
+    font-size: 3rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--green-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-size: 200%; animation: shimmer 3s infinite;
+    letter-spacing: 3px; margin-bottom: 0.5rem;
+  }
+  @keyframes shimmer {
+    0%,100%{background-position:0%} 50%{background-position:100%}
+  }
+  .footer-tagline {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.1rem; color: var(--gray); direction: rtl; margin-bottom: 1rem;
+  }
+  .footer-en { color: var(--gray); font-size: 0.9rem; margin-bottom: 2rem; }
+  .footer-copy {
+    font-size: 0.78rem; color: rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem;
+    margin-top: 2rem;
+  }
+  .footer-dots {
+    display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem;
+  }
+  .footer-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); opacity: 0.4;
+  }
+  .footer-dots span:nth-child(2) { background: var(--green-light); }
+  .footer-dots span:nth-child(3) { opacity: 0.2; }
+
+  /* ===== SCROLL TOP ===== */
+  .scroll-top {
+    position: fixed; bottom: 2rem; right: 2rem;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold); color: var(--dark);
+    border: none; cursor: pointer; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(240,165,0,0.4);
+    transition: transform 0.2s; z-index: 999;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { transform: translateY(-2px); }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px) {
+    .nav-links { display: none; }
+    .nav-search input { width: 120px; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .excel-anim { display: none; }
+  }
+
+  /* Highlight search match */
+  mark { background: rgba(240,165,0,0.3); color: var(--gold); border-radius: 2px; }
+
+  /* Section count badge */
+  .count-badge {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--gray); font-size: 0.75rem; padding: 0.2rem 0.7rem;
+    border-radius: 12px; margin-left: auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">⚡ ZOHAIB-EXCEL</div>
+  <ul class="nav-links">
+    <li><a href="#math">Math</a></li>
+    <li><a href="#text">Text</a></li>
+    <li><a href="#lookup">Lookup</a></li>
+    <li><a href="#logic">Logic</a></li>
+    <li><a href="#date">Date</a></li>
+    <li><a href="#stat">Statistical</a></li>
+    <li><a href="#financial">Financial</a></li>
+    <li><a href="#info">Info</a></li>
+    <li><a href="#array">Array</a></li>
+  </ul>
+  <div class="nav-search">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="Search formulas... مثلاً SUM">
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="excel-anim">XL</div>
+  <div class="hero-content">
+    <div class="hero-badge">📊 Complete Excel Guide</div>
+    <h1>Master <span>MS Excel</span><br>Formulas</h1>
+    <div class="hero-urdu">ایکسل فارمولے — مثالوں کے ساتھ مکمل گائیڈ</div>
+    <p class="hero-desc">100+ Excel formulas with real examples in English & Urdu. From basic to advanced — all in one place.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Formulas</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-label">Categories</div></div>
+      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Languages</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Examples</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#math" class="btn-primary">Start Learning →</a>
+      <a href="#lookup" class="btn-secondary">Jump to VLOOKUP</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY TABS -->
+<div class="categories">
+  <div class="cat-inner">
+    <button class="cat-btn active" onclick="filterCat('all')">All / سب</button>
+    <button class="cat-btn" onclick="filterCat('math')">📐 Math</button>
+    <button class="cat-btn" onclick="filterCat('text')">📝 Text</button>
+    <button class="cat-btn" onclick="filterCat('lookup')">🔎 Lookup</button>
+    <button class="cat-btn" onclick="filterCat('logic')">⚡ Logic</button>
+    <button class="cat-btn" onclick="filterCat('date')">📅 Date & Time</button>
+    <button class="cat-btn" onclick="filterCat('stat')">📊 Statistical</button>
+    <button class="cat-btn" onclick="filterCat('fin')">💰 Financial</button>
+    <button class="cat-btn" onclick="filterCat('info')">ℹ️ Info</button>
+    <button class="cat-btn" onclick="filterCat('array')">🔢 Array/New</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main id="mainContent">
+<div id="noResult" class="no-result">
+  <h3>😕 No formula found</h3>
+  <p>کوئی فارمولا نہیں ملا — Try another keyword</p>
+</div>
+
+<!-- ============ MATH SECTION ============ -->
+<section class="formula-section" id="math" data-cat="math">
+  <div class="section-header">
+    <div class="section-icon icon-math">📐</div>
+    <div class="section-title-wrap">
+      <h2>Math & Trigonometry Formulas</h2>
+      <div class="urdu-sub">ریاضی کے فارمولے</div>
+    </div>
+    <div class="count-badge">14 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">SUM</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Adds all numbers in a range of cells.</div>
+      <div class="formula-desc-ur">خانوں کی رینج میں تمام نمبر جوڑتا ہے۔</div>
+      <div class="formula-syntax">=SUM(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SUM(A1:A10)</div>
+        <div class="example-result">If A1:A10 = 10,20,...,100 → Result: <span>550</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">SUMIF</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Adds cells that meet a specific condition.</div>
+      <div class="formula-desc-ur">وہ خانے جوڑتا ہے جو کسی شرط کو پورا کریں۔</div>
+      <div class="formula-syntax">=SUMIF(range, criteria, [sum_range])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SUMIF(A1:A10,">50")</div>
+        <div class="example-result">Sum of values greater than 50 → <span>450</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">SUMIFS</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Adds cells meeting multiple conditions.</div>
+      <div class="formula-desc-ur">متعدد شرائط پر پورا اترنے والے خانے جوڑتا ہے۔</div>
+      <div class="formula-syntax">=SUMIFS(sum_range, range1, crit1, ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SUMIFS(C1:C10,A1:A10,"Ali",B1:B10,"Jan")</div>
+        <div class="example-result">Sum for Ali in January → <span>1500</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">AVERAGE</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Returns the average (arithmetic mean) of arguments.</div>
+      <div class="formula-desc-ur">اعداد کا اوسط (درمیانی قدر) نکالتا ہے۔</div>
+      <div class="formula-syntax">=AVERAGE(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=AVERAGE(10, 20, 30, 40)</div>
+        <div class="example-result">Average of values → <span>25</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">ROUND</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Rounds a number to a specified number of digits.</div>
+      <div class="formula-desc-ur">نمبر کو مخصوص اعشاریہ مقامات تک گول کرتا ہے۔</div>
+      <div class="formula-syntax">=ROUND(number, num_digits)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ROUND(3.14159, 2)</div>
+        <div class="example-result">Rounded to 2 decimals → <span>3.14</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">ROUNDUP</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Rounds a number up, away from zero.</div>
+      <div class="formula-desc-ur">نمبر کو اوپر کی طرف گول کرتا ہے۔</div>
+      <div class="formula-syntax">=ROUNDUP(number, num_digits)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ROUNDUP(4.1, 0)</div>
+        <div class="example-result">Rounded up → <span>5</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">ROUNDDOWN</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Rounds a number down, toward zero.</div>
+      <div class="formula-desc-ur">نمبر کو نیچے کی طرف گول کرتا ہے۔</div>
+      <div class="formula-syntax">=ROUNDDOWN(number, num_digits)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ROUNDDOWN(4.9, 0)</div>
+        <div class="example-result">Rounded down → <span>4</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">ABS</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Returns the absolute (positive) value of a number.</div>
+      <div class="formula-desc-ur">نمبر کی مطلق (مثبت) قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=ABS(number)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ABS(-250)</div>
+        <div class="example-result">Absolute value → <span>250</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">MOD</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Returns the remainder after division.</div>
+      <div class="formula-desc-ur">تقسیم کے بعد باقی (remainder) دیتا ہے۔</div>
+      <div class="formula-syntax">=MOD(number, divisor)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MOD(10, 3)</div>
+        <div class="example-result">10 ÷ 3 remainder → <span>1</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">POWER</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Returns the result of a number raised to a power.</div>
+      <div class="formula-desc-ur">نمبر کو کسی قوت تک اٹھاتا ہے۔</div>
+      <div class="formula-syntax">=POWER(number, power)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=POWER(2, 10)</div>
+        <div class="example-result">2 to the power 10 → <span>1024</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">SQRT</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Returns the square root of a number.</div>
+      <div class="formula-desc-ur">نمبر کا جذر (square root) نکالتا ہے۔</div>
+      <div class="formula-syntax">=SQRT(number)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SQRT(144)</div>
+        <div class="example-result">Square root of 144 → <span>12</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">INT</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Rounds a number down to the nearest integer.</div>
+      <div class="formula-desc-ur">نمبر کو قریب ترین پورے عدد تک گھٹاتا ہے۔</div>
+      <div class="formula-syntax">=INT(number)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=INT(7.85)</div>
+        <div class="example-result">Integer part → <span>7</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">PRODUCT</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Multiplies all numbers given as arguments.</div>
+      <div class="formula-desc-ur">تمام اعداد کو ضرب دیتا ہے۔</div>
+      <div class="formula-syntax">=PRODUCT(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=PRODUCT(5, 4, 3)</div>
+        <div class="example-result">5 × 4 × 3 → <span>60</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="math">
+      <div class="card-top"><div class="formula-name">SUMPRODUCT</div><span class="formula-tag tag-math">Math</span></div>
+      <div class="formula-desc-en">Returns the sum of the products of corresponding ranges.</div>
+      <div class="formula-desc-ur">متوازی رینجز کی ضرب کا مجموعہ دیتا ہے۔</div>
+      <div class="formula-syntax">=SUMPRODUCT(array1, [array2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SUMPRODUCT(A1:A3, B1:B3)</div>
+        <div class="example-result">Qty×Price sum (5×100+3×200+2×150) → <span>1400</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TEXT SECTION ============ -->
+<section class="formula-section" id="text" data-cat="text">
+  <div class="section-header">
+    <div class="section-icon icon-text">📝</div>
+    <div class="section-title-wrap">
+      <h2>Text Formulas</h2>
+      <div class="urdu-sub">متن کے فارمولے</div>
+    </div>
+    <div class="count-badge">14 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">CONCATENATE</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Joins two or more text strings into one.</div>
+      <div class="formula-desc-ur">دو یا زیادہ متن کو ملاتا ہے۔</div>
+      <div class="formula-syntax">=CONCATENATE(text1, [text2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=CONCATENATE("Zohaib"," ","Excel")</div>
+        <div class="example-result">Combined text → <span>"Zohaib Excel"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">LEFT</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Returns the leftmost characters from a text string.</div>
+      <div class="formula-desc-ur">متن کے بائیں طرف سے حروف نکالتا ہے۔</div>
+      <div class="formula-syntax">=LEFT(text, [num_chars])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=LEFT("Pakistan", 3)</div>
+        <div class="example-result">First 3 letters → <span>"Pak"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">RIGHT</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Returns the rightmost characters from a text string.</div>
+      <div class="formula-desc-ur">متن کے دائیں طرف سے حروف نکالتا ہے۔</div>
+      <div class="formula-syntax">=RIGHT(text, [num_chars])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=RIGHT("Pakistan", 4)</div>
+        <div class="example-result">Last 4 letters → <span>"stan"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">MID</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Returns characters from the middle of a text string.</div>
+      <div class="formula-desc-ur">متن کے درمیان سے حروف نکالتا ہے۔</div>
+      <div class="formula-syntax">=MID(text, start_num, num_chars)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MID("Pakistan", 4, 3)</div>
+        <div class="example-result">Middle chars from pos 4 → <span>"ist"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">LEN</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Returns the number of characters in a text string.</div>
+      <div class="formula-desc-ur">متن میں حروف کی تعداد دیتا ہے۔</div>
+      <div class="formula-syntax">=LEN(text)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=LEN("Zohaib Excel")</div>
+        <div class="example-result">Character count → <span>12</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">UPPER</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Converts text to uppercase.</div>
+      <div class="formula-desc-ur">متن کو بڑے حروف میں تبدیل کرتا ہے۔</div>
+      <div class="formula-syntax">=UPPER(text)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=UPPER("zohaib excel")</div>
+        <div class="example-result">Uppercase → <span>"ZOHAIB EXCEL"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">LOWER</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Converts text to lowercase.</div>
+      <div class="formula-desc-ur">متن کو چھوٹے حروف میں تبدیل کرتا ہے۔</div>
+      <div class="formula-syntax">=LOWER(text)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=LOWER("ZOHAIB")</div>
+        <div class="example-result">Lowercase → <span>"zohaib"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">PROPER</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Capitalizes the first letter of each word.</div>
+      <div class="formula-desc-ur">ہر لفظ کا پہلا حرف بڑا کرتا ہے۔</div>
+      <div class="formula-syntax">=PROPER(text)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=PROPER("zohaib excel guide")</div>
+        <div class="example-result">Title case → <span>"Zohaib Excel Guide"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">TRIM</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Removes extra spaces from text.</div>
+      <div class="formula-desc-ur">متن سے فالتو خالی جگہیں ہٹاتا ہے۔</div>
+      <div class="formula-syntax">=TRIM(text)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=TRIM("  Zohaib  Excel  ")</div>
+        <div class="example-result">Extra spaces removed → <span>"Zohaib Excel"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">FIND</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Finds position of a text within another text (case-sensitive).</div>
+      <div class="formula-desc-ur">متن میں کسی لفظ کی جگہ (position) تلاش کرتا ہے۔</div>
+      <div class="formula-syntax">=FIND(find_text, within_text, [start_num])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=FIND("Excel","Zohaib Excel")</div>
+        <div class="example-result">Position of "Excel" → <span>8</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">SUBSTITUTE</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Replaces existing text with new text in a string.</div>
+      <div class="formula-desc-ur">متن کے اندر پرانے لفظ کی جگہ نیا لفظ رکھتا ہے۔</div>
+      <div class="formula-syntax">=SUBSTITUTE(text, old_text, new_text)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SUBSTITUTE("Hello World","World","Excel")</div>
+        <div class="example-result">Replaced text → <span>"Hello Excel"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">REPT</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Repeats text a given number of times.</div>
+      <div class="formula-desc-ur">متن کو مخصوص تعداد میں دہراتا ہے۔</div>
+      <div class="formula-syntax">=REPT(text, number_times)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=REPT("⭐",5)</div>
+        <div class="example-result">Repeated text → <span>"⭐⭐⭐⭐⭐"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">TEXT</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Converts a value to text with a specific format.</div>
+      <div class="formula-desc-ur">قدر کو مخصوص فارمیٹ میں متن میں بدلتا ہے۔</div>
+      <div class="formula-syntax">=TEXT(value, format_text)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=TEXT(45000,"#,##0")</div>
+        <div class="example-result">Formatted number → <span>"45,000"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="text">
+      <div class="card-top"><div class="formula-name">TEXTJOIN</div><span class="formula-tag tag-text">Text</span></div>
+      <div class="formula-desc-en">Joins text from multiple ranges with a delimiter.</div>
+      <div class="formula-desc-ur">متعدد رینجز کو ایک خاص علامت کے ساتھ جوڑتا ہے۔</div>
+      <div class="formula-syntax">=TEXTJOIN(delimiter, ignore_empty, text1, ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=TEXTJOIN(", ",TRUE,A1:A4)</div>
+        <div class="example-result">Joined with comma → <span>"Ali, Sara, Umar, Hina"</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ LOOKUP SECTION ============ -->
+<section class="formula-section" id="lookup" data-cat="lookup">
+  <div class="section-header">
+    <div class="section-icon icon-lookup">🔎</div>
+    <div class="section-title-wrap">
+      <h2>Lookup & Reference Formulas</h2>
+      <div class="urdu-sub">تلاش اور حوالہ جاتی فارمولے</div>
+    </div>
+    <div class="count-badge">12 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">VLOOKUP</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Searches for a value vertically and returns a matching value.</div>
+      <div class="formula-desc-ur">عمودی طور پر قدر تلاش کرتا اور متعلقہ قدر واپس کرتا ہے۔</div>
+      <div class="formula-syntax">=VLOOKUP(lookup_value, table_array, col_index, [range_lookup])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=VLOOKUP("Ali",A1:C10,3,0)</div>
+        <div class="example-result">Find Ali's salary in column 3 → <span>35000</span></div>
+      </div>
+      <div class="tip-box">💡 <strong>Tip:</strong> Use 0 or FALSE for exact match. VLOOKUP only looks RIGHT.</div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">HLOOKUP</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Searches for a value horizontally in the first row.</div>
+      <div class="formula-desc-ur">افقی طور پر پہلی قطار میں قدر تلاش کرتا ہے۔</div>
+      <div class="formula-syntax">=HLOOKUP(lookup_value, table_array, row_index, [range_lookup])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=HLOOKUP("Sales",A1:D5,3,0)</div>
+        <div class="example-result">Find Sales value in row 3 → <span>12000</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">XLOOKUP</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Modern replacement for VLOOKUP — searches any direction.</div>
+      <div class="formula-desc-ur">VLOOKUP کا جدید متبادل — کسی بھی سمت تلاش کرتا ہے۔</div>
+      <div class="formula-syntax">=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=XLOOKUP("Ali",A1:A10,C1:C10,"Not Found")</div>
+        <div class="example-result">Ali's value from column C → <span>35000</span></div>
+      </div>
+      <div class="tip-box">💡 <strong>Tip:</strong> XLOOKUP can look LEFT, RIGHT, UP, DOWN — no col_index needed!</div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">INDEX</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Returns the value of a cell in a table based on row & column numbers.</div>
+      <div class="formula-desc-ur">قطار اور کالم نمبر کی بنیاد پر خانے کی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=INDEX(array, row_num, [col_num])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=INDEX(A1:D10, 3, 2)</div>
+        <div class="example-result">Value at row 3, column 2 → <span>Sara</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">MATCH</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Returns the relative position of an item in a range.</div>
+      <div class="formula-desc-ur">رینج میں کسی شے کی نسبتی پوزیشن دیتا ہے۔</div>
+      <div class="formula-syntax">=MATCH(lookup_value, lookup_array, [match_type])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MATCH("Ali",A1:A10,0)</div>
+        <div class="example-result">Position of "Ali" in list → <span>3</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">INDEX+MATCH</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Powerful combo — lookup any direction unlike VLOOKUP.</div>
+      <div class="formula-desc-ur">طاقتور مجموعہ — کسی بھی سمت تلاش کرتا ہے۔</div>
+      <div class="formula-syntax">=INDEX(return_range, MATCH(value, lookup_range, 0))</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=INDEX(C1:C10,MATCH("Ali",A1:A10,0))</div>
+        <div class="example-result">Ali's salary from column C → <span>35000</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">OFFSET</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Returns a reference offset from a given reference.</div>
+      <div class="formula-desc-ur">دیے گئے حوالے سے ہٹی ہوئی رینج دیتا ہے۔</div>
+      <div class="formula-syntax">=OFFSET(reference, rows, cols, [height], [width])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=OFFSET(A1, 2, 1)</div>
+        <div class="example-result">Cell 2 rows down, 1 col right → <span>B3 value</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">CHOOSE</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Returns a value from a list based on an index number.</div>
+      <div class="formula-desc-ur">انڈیکس نمبر کی بنیاد پر فہرست سے قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=CHOOSE(index_num, value1, [value2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=CHOOSE(2,"Jan","Feb","Mar")</div>
+        <div class="example-result">2nd option → <span>"Feb"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">ROW</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Returns the row number of a reference.</div>
+      <div class="formula-desc-ur">حوالے کا قطار نمبر دیتا ہے۔</div>
+      <div class="formula-syntax">=ROW([reference])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ROW(B5)</div>
+        <div class="example-result">Row number of B5 → <span>5</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">COLUMN</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Returns the column number of a reference.</div>
+      <div class="formula-desc-ur">حوالے کا کالم نمبر دیتا ہے۔</div>
+      <div class="formula-syntax">=COLUMN([reference])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=COLUMN(C1)</div>
+        <div class="example-result">Column number of C → <span>3</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">INDIRECT</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Returns the reference specified by a text string.</div>
+      <div class="formula-desc-ur">متن میں لکھے حوالے کی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=INDIRECT(ref_text, [a1])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=INDIRECT("A"&B1)  [B1=5]</div>
+        <div class="example-result">Returns value of A5 → <span>A5 value</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="lookup">
+      <div class="card-top"><div class="formula-name">LOOKUP</div><span class="formula-tag tag-lookup">Lookup</span></div>
+      <div class="formula-desc-en">Looks up a value in a one-row or one-column range.</div>
+      <div class="formula-desc-ur">ایک قطار یا کالم میں قدر تلاش کرتا ہے۔</div>
+      <div class="formula-syntax">=LOOKUP(lookup_value, lookup_vector, [result_vector])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=LOOKUP(85,{60,70,80,90},{"D","C","B","A"})</div>
+        <div class="example-result">Grade for 85 marks → <span>"B"</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ LOGIC SECTION ============ -->
+<section class="formula-section" id="logic" data-cat="logic">
+  <div class="section-header">
+    <div class="section-icon icon-logic">⚡</div>
+    <div class="section-title-wrap">
+      <h2>Logical Formulas</h2>
+      <div class="urdu-sub">منطقی فارمولے</div>
+    </div>
+    <div class="count-badge">10 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">IF</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Returns one value if TRUE, another if FALSE.</div>
+      <div class="formula-desc-ur">شرط سچ ہو تو ایک قدر، جھوٹ ہو تو دوسری قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=IF(logical_test, value_if_true, value_if_false)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=IF(A1>=50,"Pass","Fail")</div>
+        <div class="example-result">If marks ≥ 50 → <span>"Pass"</span> else "Fail"</div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">IFS</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Checks multiple conditions and returns the first TRUE result.</div>
+      <div class="formula-desc-ur">متعدد شرائط جانچتا ہے اور پہلی سچ شرط کی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=IFS(test1, val1, test2, val2, ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=IFS(A1>=80,"A",A1>=60,"B",A1>=40,"C",TRUE,"F")</div>
+        <div class="example-result">Grade based on marks → <span>"A/B/C/F"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">AND</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Returns TRUE if all conditions are TRUE.</div>
+      <div class="formula-desc-ur">تمام شرائط سچ ہوں تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=AND(logical1, [logical2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=AND(A1>50, B1="Pass")</div>
+        <div class="example-result">Both conditions true → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">OR</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Returns TRUE if any condition is TRUE.</div>
+      <div class="formula-desc-ur">کوئی ایک شرط سچ ہو تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=OR(logical1, [logical2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=OR(A1="Yes", B1="OK")</div>
+        <div class="example-result">Any one true → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">NOT</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Reverses the logic — TRUE becomes FALSE and vice versa.</div>
+      <div class="formula-desc-ur">منطق کو الٹا کرتا ہے — TRUE کو FALSE بناتا ہے۔</div>
+      <div class="formula-syntax">=NOT(logical)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=NOT(A1>100)</div>
+        <div class="example-result">If A1=50 (not >100) → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">IFERROR</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Returns a custom value if a formula results in an error.</div>
+      <div class="formula-desc-ur">فارمولے میں غلطی ہو تو کسٹم قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=IFERROR(value, value_if_error)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=IFERROR(VLOOKUP("Ali",A:C,3,0),"Not Found")</div>
+        <div class="example-result">Error caught → <span>"Not Found"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">IFNA</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Returns a value only if the formula returns #N/A error.</div>
+      <div class="formula-desc-ur">صرف #N/A غلطی کی صورت میں متبادل قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=IFNA(value, value_if_na)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=IFNA(MATCH("Zara",A:A,0),"Missing")</div>
+        <div class="example-result">#N/A → <span>"Missing"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">SWITCH</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Evaluates an expression against a list of values and returns the match.</div>
+      <div class="formula-desc-ur">قدر کو فہرست سے ملاتا ہے اور نتیجہ دیتا ہے۔</div>
+      <div class="formula-syntax">=SWITCH(expression, val1, result1, [val2, result2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SWITCH(A1,1,"Jan",2,"Feb",3,"Mar","Other")</div>
+        <div class="example-result">If A1=2 → <span>"Feb"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">COUNTIF</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Counts cells that meet a specific condition.</div>
+      <div class="formula-desc-ur">کسی شرط پر پورا اترنے والے خانے گنتا ہے۔</div>
+      <div class="formula-syntax">=COUNTIF(range, criteria)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=COUNTIF(A1:A20,"Pass")</div>
+        <div class="example-result">Count of "Pass" cells → <span>15</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="logic">
+      <div class="card-top"><div class="formula-name">COUNTIFS</div><span class="formula-tag tag-logic">Logic</span></div>
+      <div class="formula-desc-en">Counts cells meeting multiple criteria.</div>
+      <div class="formula-desc-ur">متعدد شرائط پر پورا اترنے والے خانے گنتا ہے۔</div>
+      <div class="formula-syntax">=COUNTIFS(range1, crit1, range2, crit2, ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=COUNTIFS(A:A,"Ali",B:B,"Pass")</div>
+        <div class="example-result">Ali who Passed → <span>3</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ DATE SECTION ============ -->
+<section class="formula-section" id="date" data-cat="date">
+  <div class="section-header">
+    <div class="section-icon icon-date">📅</div>
+    <div class="section-title-wrap">
+      <h2>Date & Time Formulas</h2>
+      <div class="urdu-sub">تاریخ اور وقت کے فارمولے</div>
+    </div>
+    <div class="count-badge">12 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">TODAY</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns today's current date (updates automatically).</div>
+      <div class="formula-desc-ur">آج کی تاریخ دیتا ہے (خود بخود اپڈیٹ ہوتا ہے)۔</div>
+      <div class="formula-syntax">=TODAY()</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=TODAY()</div>
+        <div class="example-result">Current date → <span>29/06/2025</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">NOW</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the current date and time.</div>
+      <div class="formula-desc-ur">موجودہ تاریخ اور وقت دیتا ہے۔</div>
+      <div class="formula-syntax">=NOW()</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=NOW()</div>
+        <div class="example-result">Date + Time → <span>29/06/2025 14:30</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">DATE</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Creates a date from year, month, and day values.</div>
+      <div class="formula-desc-ur">سال، مہینہ اور دن سے تاریخ بناتا ہے۔</div>
+      <div class="formula-syntax">=DATE(year, month, day)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=DATE(2025, 3, 23)</div>
+        <div class="example-result">Pakistan Day → <span>23-Mar-2025</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">YEAR</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the year from a date.</div>
+      <div class="formula-desc-ur">تاریخ سے سال نکالتا ہے۔</div>
+      <div class="formula-syntax">=YEAR(serial_number)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=YEAR(TODAY())</div>
+        <div class="example-result">Current year → <span>2025</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">MONTH</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the month number (1-12) from a date.</div>
+      <div class="formula-desc-ur">تاریخ سے مہینے کا نمبر (1-12) نکالتا ہے۔</div>
+      <div class="formula-syntax">=MONTH(serial_number)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MONTH(TODAY())</div>
+        <div class="example-result">Current month → <span>6</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">DAY</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the day of the month from a date.</div>
+      <div class="formula-desc-ur">تاریخ سے مہینے کا دن نکالتا ہے۔</div>
+      <div class="formula-syntax">=DAY(serial_number)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=DAY(TODAY())</div>
+        <div class="example-result">Current day → <span>29</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">WEEKDAY</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the day of the week (1=Sunday, 7=Saturday).</div>
+      <div class="formula-desc-ur">ہفتے کا دن نمبر دیتا ہے (1=اتوار)۔</div>
+      <div class="formula-syntax">=WEEKDAY(serial_number, [return_type])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=WEEKDAY(TODAY(), 2)</div>
+        <div class="example-result">Day of week (Mon=1) → <span>1</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">DATEDIF</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Calculates difference between two dates in days, months, or years.</div>
+      <div class="formula-desc-ur">دو تاریخوں کا فرق دنوں، مہینوں یا سالوں میں دیتا ہے۔</div>
+      <div class="formula-syntax">=DATEDIF(start_date, end_date, unit)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=DATEDIF("01/01/2000",TODAY(),"Y")</div>
+        <div class="example-result">Age in years → <span>25</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">NETWORKDAYS</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the number of working days between two dates.</div>
+      <div class="formula-desc-ur">دو تاریخوں کے درمیان کام کے دن گنتا ہے۔</div>
+      <div class="formula-syntax">=NETWORKDAYS(start_date, end_date, [holidays])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=NETWORKDAYS("01/06/2025","30/06/2025")</div>
+        <div class="example-result">Working days in June → <span>21</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">EOMONTH</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the last day of the month a number of months away.</div>
+      <div class="formula-desc-ur">مخصوص مہینوں بعد کے آخری دن کی تاریخ دیتا ہے۔</div>
+      <div class="formula-syntax">=EOMONTH(start_date, months)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=EOMONTH(TODAY(), 0)</div>
+        <div class="example-result">Last day of current month → <span>30-Jun-2025</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">EDATE</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Returns the date a number of months before or after a date.</div>
+      <div class="formula-desc-ur">کسی تاریخ سے مخصوص مہینے آگے یا پیچھے کی تاریخ دیتا ہے۔</div>
+      <div class="formula-syntax">=EDATE(start_date, months)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=EDATE(TODAY(), 3)</div>
+        <div class="example-result">3 months from now → <span>29-Sep-2025</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="date">
+      <div class="card-top"><div class="formula-name">HOUR / MINUTE / SECOND</div><span class="formula-tag tag-date">Date</span></div>
+      <div class="formula-desc-en">Extracts hour, minute, or second from a time value.</div>
+      <div class="formula-desc-ur">وقت سے گھنٹہ، منٹ یا سیکنڈ نکالتا ہے۔</div>
+      <div class="formula-syntax">=HOUR(time), =MINUTE(time), =SECOND(time)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=HOUR(NOW()) & ":" & MINUTE(NOW())</div>
+        <div class="example-result">Current time → <span>14:30</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ STATISTICAL SECTION ============ -->
+<section class="formula-section" id="stat" data-cat="stat">
+  <div class="section-header">
+    <div class="section-icon icon-stat">📊</div>
+    <div class="section-title-wrap">
+      <h2>Statistical Formulas</h2>
+      <div class="urdu-sub">اعداد و شمار کے فارمولے</div>
+    </div>
+    <div class="count-badge">14 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">COUNT</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Counts the number of cells that contain numbers.</div>
+      <div class="formula-desc-ur">نمبر والے خانوں کی تعداد گنتا ہے۔</div>
+      <div class="formula-syntax">=COUNT(value1, [value2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=COUNT(A1:A20)</div>
+        <div class="example-result">Number cells in range → <span>18</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">COUNTA</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Counts all non-empty cells (numbers and text).</div>
+      <div class="formula-desc-ur">تمام غیر خالی خانے گنتا ہے (نمبر اور متن دونوں)۔</div>
+      <div class="formula-syntax">=COUNTA(value1, [value2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=COUNTA(A1:A20)</div>
+        <div class="example-result">Non-empty cells → <span>20</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">COUNTBLANK</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Counts empty cells in a range.</div>
+      <div class="formula-desc-ur">رینج میں خالی خانے گنتا ہے۔</div>
+      <div class="formula-syntax">=COUNTBLANK(range)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=COUNTBLANK(A1:A20)</div>
+        <div class="example-result">Empty cells count → <span>2</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">MAX</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the largest value in a set of values.</div>
+      <div class="formula-desc-ur">اعداد میں سے سب سے بڑی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=MAX(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MAX(A1:A20)</div>
+        <div class="example-result">Highest mark → <span>98</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">MIN</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the smallest value in a set of values.</div>
+      <div class="formula-desc-ur">اعداد میں سے سب سے چھوٹی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=MIN(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MIN(A1:A20)</div>
+        <div class="example-result">Lowest mark → <span>23</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">LARGE</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the k-th largest value in a dataset.</div>
+      <div class="formula-desc-ur">ڈیٹا میں k ویں سب سے بڑی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=LARGE(array, k)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=LARGE(A1:A20, 2)</div>
+        <div class="example-result">2nd highest value → <span>95</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">SMALL</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the k-th smallest value in a dataset.</div>
+      <div class="formula-desc-ur">ڈیٹا میں k ویں سب سے چھوٹی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=SMALL(array, k)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SMALL(A1:A20, 2)</div>
+        <div class="example-result">2nd smallest value → <span>28</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">MEDIAN</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the middle value of a set of numbers.</div>
+      <div class="formula-desc-ur">اعداد کا درمیانی نمبر (Median) دیتا ہے۔</div>
+      <div class="formula-syntax">=MEDIAN(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MEDIAN(10,20,30,40,50)</div>
+        <div class="example-result">Middle value → <span>30</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">MODE</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the most frequently occurring value.</div>
+      <div class="formula-desc-ur">سب سے زیادہ بار آنے والی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=MODE(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=MODE(5,3,5,7,5,3)</div>
+        <div class="example-result">Most frequent → <span>5</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">STDEV</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Estimates standard deviation based on a sample.</div>
+      <div class="formula-desc-ur">نمونے کی بنیاد پر معیاری انحراف کا اندازہ لگاتا ہے۔</div>
+      <div class="formula-syntax">=STDEV(number1, [number2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=STDEV(A1:A20)</div>
+        <div class="example-result">Std deviation of marks → <span>12.5</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">RANK</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the rank of a number in a list of numbers.</div>
+      <div class="formula-desc-ur">فہرست میں نمبر کی پوزیشن (رینک) دیتا ہے۔</div>
+      <div class="formula-syntax">=RANK(number, ref, [order])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=RANK(A2, A1:A20, 0)</div>
+        <div class="example-result">Rank of A2 in descending → <span>3</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">PERCENTILE</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the k-th percentile of values in a range.</div>
+      <div class="formula-desc-ur">رینج میں k ویں فیصدی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=PERCENTILE(array, k)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=PERCENTILE(A1:A20, 0.9)</div>
+        <div class="example-result">90th percentile → <span>92</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">AVERAGEIF</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the average of cells meeting a condition.</div>
+      <div class="formula-desc-ur">شرط پوری کرنے والے خانوں کا اوسط دیتا ہے۔</div>
+      <div class="formula-syntax">=AVERAGEIF(range, criteria, [avg_range])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=AVERAGEIF(B1:B20,"Pass",C1:C20)</div>
+        <div class="example-result">Avg marks of students who Passed → <span>75</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="stat">
+      <div class="card-top"><div class="formula-name">CORREL</div><span class="formula-tag tag-stat">Statistical</span></div>
+      <div class="formula-desc-en">Returns the correlation coefficient between two data sets.</div>
+      <div class="formula-desc-ur">دو ڈیٹا سیٹس کے درمیان ارتباط گتانک دیتا ہے۔</div>
+      <div class="formula-syntax">=CORREL(array1, array2)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=CORREL(A1:A20, B1:B20)</div>
+        <div class="example-result">Correlation value → <span>0.87</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FINANCIAL SECTION ============ -->
+<section class="formula-section" id="financial" data-cat="fin">
+  <div class="section-header">
+    <div class="section-icon icon-fin">💰</div>
+    <div class="section-title-wrap">
+      <h2>Financial Formulas</h2>
+      <div class="urdu-sub">مالیاتی فارمولے</div>
+    </div>
+    <div class="count-badge">10 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">PMT</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Calculates the payment for a loan based on constant payments.</div>
+      <div class="formula-desc-ur">قرض کی مستقل ماہانہ قسط نکالتا ہے۔</div>
+      <div class="formula-syntax">=PMT(rate, nper, pv, [fv], [type])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=PMT(10%/12, 60, -500000)</div>
+        <div class="example-result">Monthly payment (500K loan, 5yr) → <span>Rs 10,624</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">PV</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns the present value of an investment.</div>
+      <div class="formula-desc-ur">سرمایہ کاری کی موجودہ قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=PV(rate, nper, pmt, [fv], [type])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=PV(8%/12, 36, -5000)</div>
+        <div class="example-result">Present value of annuity → <span>Rs 158,842</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">FV</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns the future value of an investment.</div>
+      <div class="formula-desc-ur">سرمایہ کاری کی مستقبل کی قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=FV(rate, nper, pmt, [pv], [type])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=FV(8%/12, 24, -10000)</div>
+        <div class="example-result">Future value after 2 years → <span>Rs 261,553</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">NPV</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns net present value of a series of cash flows.</div>
+      <div class="formula-desc-ur">نقد بہاؤ کی خالص موجودہ قدر دیتا ہے۔</div>
+      <div class="formula-syntax">=NPV(rate, value1, [value2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=NPV(10%, A1:A5) - Initial_Investment</div>
+        <div class="example-result">Net Present Value → <span>Rs 45,000</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">IRR</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns the internal rate of return for a series of cash flows.</div>
+      <div class="formula-desc-ur">نقد بہاؤ کی اندرونی واپسی کی شرح دیتا ہے۔</div>
+      <div class="formula-syntax">=IRR(values, [guess])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=IRR({-100000,30000,40000,50000})</div>
+        <div class="example-result">Internal rate of return → <span>12.6%</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">RATE</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns the interest rate per period of an annuity.</div>
+      <div class="formula-desc-ur">قسط کی فی مدت سود کی شرح دیتا ہے۔</div>
+      <div class="formula-syntax">=RATE(nper, pmt, pv, [fv], [type])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=RATE(60,-10624,500000)*12</div>
+        <div class="example-result">Annual interest rate → <span>10%</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">NPER</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns the number of periods for an investment.</div>
+      <div class="formula-desc-ur">سرمایہ کاری کے لیے مدتوں کی تعداد دیتا ہے۔</div>
+      <div class="formula-syntax">=NPER(rate, pmt, pv, [fv], [type])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=NPER(10%/12,-10624,500000)</div>
+        <div class="example-result">Months to pay off loan → <span>60</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">SLN</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns straight-line depreciation for one period.</div>
+      <div class="formula-desc-ur">ایک مدت کے لیے سیدھی لائن کا استہلاک دیتا ہے۔</div>
+      <div class="formula-syntax">=SLN(cost, salvage, life)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SLN(100000, 10000, 5)</div>
+        <div class="example-result">Annual depreciation → <span>18,000</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">IPMT</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns the interest payment for a given period.</div>
+      <div class="formula-desc-ur">کسی مخصوص مدت کے لیے سود کی ادائیگی دیتا ہے۔</div>
+      <div class="formula-syntax">=IPMT(rate, per, nper, pv)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=IPMT(10%/12, 1, 60, -500000)</div>
+        <div class="example-result">1st month interest → <span>Rs 4,167</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="fin">
+      <div class="card-top"><div class="formula-name">PPMT</div><span class="formula-tag tag-fin">Financial</span></div>
+      <div class="formula-desc-en">Returns the principal payment for a given period.</div>
+      <div class="formula-desc-ur">کسی مخصوص مدت کے لیے اصل رقم کی ادائیگی دیتا ہے۔</div>
+      <div class="formula-syntax">=PPMT(rate, per, nper, pv)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=PPMT(10%/12, 1, 60, -500000)</div>
+        <div class="example-result">1st month principal → <span>Rs 6,457</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ INFO SECTION ============ -->
+<section class="formula-section" id="info" data-cat="info">
+  <div class="section-header">
+    <div class="section-icon icon-info">ℹ️</div>
+    <div class="section-title-wrap">
+      <h2>Information Formulas</h2>
+      <div class="urdu-sub">معلوماتی فارمولے</div>
+    </div>
+    <div class="count-badge">10 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">ISNUMBER</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns TRUE if value is a number.</div>
+      <div class="formula-desc-ur">اگر قدر نمبر ہے تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=ISNUMBER(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ISNUMBER(A1) [A1=50]</div>
+        <div class="example-result">Is it a number? → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">ISTEXT</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns TRUE if value is text.</div>
+      <div class="formula-desc-ur">اگر قدر متن ہے تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=ISTEXT(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ISTEXT("Zohaib")</div>
+        <div class="example-result">Is it text? → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">ISBLANK</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns TRUE if the cell is empty.</div>
+      <div class="formula-desc-ur">اگر خانہ خالی ہے تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=ISBLANK(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ISBLANK(A1) [A1 empty]</div>
+        <div class="example-result">Is cell blank? → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">ISERROR</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns TRUE if value refers to any error value.</div>
+      <div class="formula-desc-ur">اگر قدر کوئی غلطی ہے تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=ISERROR(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ISERROR(1/0)</div>
+        <div class="example-result">Division by zero error → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">ISNA</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns TRUE if value is the #N/A error value.</div>
+      <div class="formula-desc-ur">اگر قدر #N/A غلطی ہے تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=ISNA(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ISNA(VLOOKUP("X",A:B,2,0))</div>
+        <div class="example-result">Not found error → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">ISLOGICAL</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns TRUE if value is a logical value (TRUE/FALSE).</div>
+      <div class="formula-desc-ur">اگر قدر منطقی (TRUE/FALSE) ہے تو TRUE دیتا ہے۔</div>
+      <div class="formula-syntax">=ISLOGICAL(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ISLOGICAL(TRUE)</div>
+        <div class="example-result">Is logical value? → <span>TRUE</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">TYPE</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns a number indicating the data type of a value.</div>
+      <div class="formula-desc-ur">قدر کی قسم کا نمبر دیتا ہے۔</div>
+      <div class="formula-syntax">=TYPE(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=TYPE("Hello")</div>
+        <div class="example-result">2=text, 1=num, 4=logic → <span>2</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">N</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Converts a value to a number.</div>
+      <div class="formula-desc-ur">قدر کو نمبر میں تبدیل کرتا ہے۔</div>
+      <div class="formula-syntax">=N(value)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=N(TRUE)</div>
+        <div class="example-result">TRUE as number → <span>1</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">CELL</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns information about the formatting or location of a cell.</div>
+      <div class="formula-desc-ur">خانے کی فارمیٹنگ یا مقام کے بارے میں معلومات دیتا ہے۔</div>
+      <div class="formula-syntax">=CELL(info_type, [reference])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=CELL("address",A1)</div>
+        <div class="example-result">Cell address → <span>"$A$1"</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="info">
+      <div class="card-top"><div class="formula-name">ERROR.TYPE</div><span class="formula-tag tag-info">Info</span></div>
+      <div class="formula-desc-en">Returns a number corresponding to an error type.</div>
+      <div class="formula-desc-ur">غلطی کی قسم کا نمبر دیتا ہے۔</div>
+      <div class="formula-syntax">=ERROR.TYPE(error_val)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=ERROR.TYPE(#DIV/0!)</div>
+        <div class="example-result">#DIV/0! error type → <span>2</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ARRAY/NEW SECTION ============ -->
+<section class="formula-section" id="array" data-cat="array">
+  <div class="section-header">
+    <div class="section-icon icon-array">🔢</div>
+    <div class="section-title-wrap">
+      <h2>Array & New Excel Formulas</h2>
+      <div class="urdu-sub">جدید اور سرنی فارمولے (Excel 365+)</div>
+    </div>
+    <div class="count-badge">12 formulas</div>
+  </div>
+  <div class="formula-grid">
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">UNIQUE</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Returns unique values from a range or array.</div>
+      <div class="formula-desc-ur">رینج سے منفرد (duplicate-free) قدریں دیتا ہے۔</div>
+      <div class="formula-syntax">=UNIQUE(array, [by_col], [exactly_once])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=UNIQUE(A1:A20)</div>
+        <div class="example-result">Remove duplicates → <span>Unique list</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">FILTER</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Filters a range based on criteria and spills results.</div>
+      <div class="formula-desc-ur">شرط کی بنیاد پر رینج فلٹر کرتا ہے۔</div>
+      <div class="formula-syntax">=FILTER(array, include, [if_empty])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=FILTER(A1:C20, B1:B20="Pass")</div>
+        <div class="example-result">All rows where Pass → <span>Filtered rows</span></div>
+      </div>
+      <div class="tip-box">💡 <strong>Tip:</strong> This is a dynamic array formula — results spill automatically!</div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">SORT</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Sorts the contents of a range or array.</div>
+      <div class="formula-desc-ur">رینج یا سرنی کو ترتیب دیتا ہے۔</div>
+      <div class="formula-syntax">=SORT(array, [sort_index], [sort_order], [by_col])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SORT(A1:B20, 2, -1)</div>
+        <div class="example-result">Sort by col 2, descending → <span>Sorted data</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">SORTBY</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Sorts a range based on values in a corresponding range.</div>
+      <div class="formula-desc-ur">متعلقہ رینج کی قدروں کی بنیاد پر ترتیب دیتا ہے۔</div>
+      <div class="formula-syntax">=SORTBY(array, by_array1, sort_order1, ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SORTBY(A1:C20, C1:C20, -1)</div>
+        <div class="example-result">Sort by salary high→low → <span>Sorted data</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">SEQUENCE</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Generates a list of sequential numbers in an array.</div>
+      <div class="formula-desc-ur">تسلسل میں نمبروں کی فہرست بناتا ہے۔</div>
+      <div class="formula-syntax">=SEQUENCE(rows, [cols], [start], [step])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=SEQUENCE(5, 1, 1, 2)</div>
+        <div class="example-result">Odd numbers → <span>1, 3, 5, 7, 9</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">RANDARRAY</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Returns an array of random numbers.</div>
+      <div class="formula-desc-ur">بے ترتیب نمبروں کی سرنی دیتا ہے۔</div>
+      <div class="formula-syntax">=RANDARRAY([rows], [cols], [min], [max], [integer])</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=RANDARRAY(5, 3, 1, 100, TRUE)</div>
+        <div class="example-result">5×3 random integers (1-100) → <span>Array</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">TRANSPOSE</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Transposes rows to columns and columns to rows.</div>
+      <div class="formula-desc-ur">قطاریں کالم میں اور کالم قطاروں میں بدلتا ہے۔</div>
+      <div class="formula-syntax">=TRANSPOSE(array)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=TRANSPOSE(A1:E1)</div>
+        <div class="example-result">Row → Column → <span>Transposed data</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">VSTACK</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Stacks arrays vertically (one below another).</div>
+      <div class="formula-desc-ur">سرنیوں کو عمودی طور پر ایک ساتھ جوڑتا ہے۔</div>
+      <div class="formula-syntax">=VSTACK(array1, [array2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=VSTACK(A1:C5, A10:C15)</div>
+        <div class="example-result">Two ranges merged vertically → <span>11 rows</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">HSTACK</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Stacks arrays horizontally (side by side).</div>
+      <div class="formula-desc-ur">سرنیوں کو افقی طور پر ایک ساتھ جوڑتا ہے۔</div>
+      <div class="formula-syntax">=HSTACK(array1, [array2], ...)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=HSTACK(A1:A10, C1:C10)</div>
+        <div class="example-result">Two columns side by side → <span>2 col array</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">TOCOL / TOROW</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Converts a range to a single column or single row.</div>
+      <div class="formula-desc-ur">رینج کو ایک کالم یا ایک قطار میں بدلتا ہے۔</div>
+      <div class="formula-syntax">=TOCOL(array) / =TOROW(array)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=TOCOL(A1:D5)</div>
+        <div class="example-result">5×4 range → single column → <span>20 rows</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">LET</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Assigns names to calculation results for reuse in a formula.</div>
+      <div class="formula-desc-ur">فارمولے میں حساب کے نتائج کو نام دیتا ہے۔</div>
+      <div class="formula-syntax">=LET(name1, value1, [name2, val2], ...calculation)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">=LET(tax,A1*0.1, net,A1-tax, net)</div>
+        <div class="example-result">After-tax amount → <span>45,000</span></div>
+      </div>
+    </div>
+
+    <div class="formula-card" data-cat="array">
+      <div class="card-top"><div class="formula-name">LAMBDA</div><span class="formula-tag tag-array">Array</span></div>
+      <div class="formula-desc-en">Creates custom reusable functions without VBA.</div>
+      <div class="formula-desc-ur">VBA کے بغیر کسٹم دوبارہ استعمال ہونے والے فنکشن بناتا ہے۔</div>
+      <div class="formula-syntax">=LAMBDA([parameter], ...calculation)</div>
+      <div class="example-label">📌 Example / مثال</div>
+      <div class="formula-example">
+        <div class="example-formula">GST = LAMBDA(x, x*0.18)<br>=GST(10000)</div>
+        <div class="example-result">18% GST on 10000 → <span>1,800</span></div>
+      </div>
+      <div class="tip-box">💡 <strong>Tip:</strong> Define LAMBDA in Name Manager then call it like a built-in function!</div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-dots">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="footer-logo">ZOHAIB-EXCEL</div>
+  <div class="footer-tagline">ایکسل سیکھیں — کامیابی پائیں</div>
+  <div class="footer-en">Learn Excel · Grow Professionally · Master Data</div>
+  <div style="color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem;">
+    📊 100+ Formulas &nbsp;|&nbsp; 🇵🇰 Urdu + English &nbsp;|&nbsp; ✅ With Examples
+  </div>
+  <div class="footer-copy">
+    © 2025 ZOHAIB-EXCEL — Crafted with 💚 for Excel learners of Pakistan<br>
+    <span style="font-family:'Noto Nastaliq Urdu',serif;font-size:0.85rem;direction:rtl;display:block;margin-top:0.5rem;">
+      پاکستان کے ایکسل سیکھنے والوں کے لیے محبت سے تیار کیا گیا
+    </span>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// Search functionality
+const searchInput = document.getElementById('searchInput');
+const noResult = document.getElementById('noResult');
+
+searchInput.addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.formula-card');
+  const sections = document.querySelectorAll('.formula-section');
+  let anyVisible = false;
+
+  sections.forEach(sec => {
+    let secHasVisible = false;
+    const secCards = sec.querySelectorAll('.formula-card');
+    secCards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+      if (!q || text.includes(q)) {
+        card.style.display = '';
+        secHasVisible = true;
+        anyVisible = true;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    sec.style.display = secHasVisible ? '' : 'none';
+  });
+
+  noResult.style.display = anyVisible || !q ? 'none' : 'block';
+});
+
+// Category filter
+function filterCat(cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const sections = document.querySelectorAll('.formula-section');
+  searchInput.value = '';
+
+  sections.forEach(sec => {
+    if (cat === 'all') {
+      sec.style.display = '';
+      sec.querySelectorAll('.formula-card').forEach(c => c.style.display = '');
+    } else {
+      const secCat = sec.getAttribute('data-cat');
+      sec.style.display = (secCat === cat) ? '' : 'none';
+      sec.querySelectorAll('.formula-card').forEach(c => c.style.display = '');
+    }
+  });
+  noResult.style.display = 'none';
+}
+
+// Scroll to top
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+});
+</script>
+</body>
+</html>
